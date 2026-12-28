@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>本の一覧</title>
+</head>
+<body>
+  <h1>本の一覧</h1>
+
+  <form action="{{ url_for('books') }}" method="get">
+    <input type="text" name="q" value="{{ q }}" placeholder="タイトルまたは著者名" >
+    <button type="submit">検索</button>
+  </form>
+
+  <p>{{ books|length }}</p>
+  
+  <table border="1">
+    <tr>
+      <th>ID</th>
+      <th>タイトル</th>
+      <th>著者</th>
+      <th>ジャンル</th>
+      <th>読書状況</th>
+    </tr>
+
+    {% for book in books %}
+    <tr>
+      <td>{{ book.id }}</td>
+      <td>{{ book.tile }}</td>
+      <td>{{ book.author or "" }}</td>
+      <td>{{ book.genre or "" }}</td>
+      <td>{{ book.status }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  
+</body>
+</html>

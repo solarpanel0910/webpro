@@ -1,4 +1,5 @@
 from flask import Flask, render_template, redirect, url_for
+from db import select
 
 app = Flask(__name__)
 
@@ -8,9 +9,9 @@ EMPTY_BOOK = {
     "title": "",
     "author": "",
     "genre": "",
-    "state": "",
+    "status": "",
     "cover_image": "",
-    "finished_at": "",
+    "finished_date": "",
     "review": "",
     "quote": "",
     "created_at": "",
@@ -19,3 +20,15 @@ EMPTY_BOOK = {
 @app.route("/")
 def home():
   return redirect(url_for("books"))
+
+@app.route("/books")
+def books():
+    rows = select(
+        "SELECT id, title, author, genre, status "
+        "FROM books ORDER BY id"
+    )
+    
+    return render_template(
+        "books.html",
+        books=rows,
+    )

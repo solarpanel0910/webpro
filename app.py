@@ -23,18 +23,6 @@ def home():
 
 @app.route("/books")
 def books():
-    rows = select(
-        "SELECT id, title, author, genre, status "
-        "FROM books ORDER BY id"
-    )
-    
-    return render_template(
-        "books.html",
-        books=rows,
-    )
-
-@app.route("/books")
-def books():
     q = request.args.get("q", "").strip()
 
     if q == "":

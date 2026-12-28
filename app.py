@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for
-from db import select, execute
+from db import select, select_one, execute
 
 app = Flask(__name__)
 
@@ -110,3 +110,20 @@ def book_create():
 )
 
     return redirect(url_for("books"))
+
+@app.route("/books/<int:book_id>")
+def book_detail(book_id):
+    book = select_one(
+        "SELECT id, title, author, genre, status, cover_image, "
+        "finished_date, review, quote, created_at "
+        "FROM books WHERE id = %s",
+        (book_id,),
+    )
+
+    if book is None:
+        return "指定された本はありません。", 404
+
+    return render_template(
+        "book_detail.html",
+        book=book,
+    )

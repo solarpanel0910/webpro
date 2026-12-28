@@ -1,4 +1,4 @@
-from flask import Flask, render_template, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for
 from db import select
 
 app = Flask(__name__)
@@ -31,4 +31,30 @@ def books():
     return render_template(
         "books.html",
         books=rows,
+    )
+
+@app.route("/books")
+def books():
+    q = request.args.get("q", "").strip()
+
+    if q == "":
+        rows = select(
+            "SELECT id, title, author, genre, status "
+            "FROM books ORDER BY id"
+        )
+    else:
+        keyword = "%" + q + "%"
+
+        rows = select(
+            "SELECT id, title, author, genre, status "
+            "FROM books "
+            "WHERE title LIKE %s OR author LIKE %s "
+            "ORDER BY id",
+            (keyword, keyword),
+        )
+
+    return render_template(
+        "books.html",
+        books=rows,
+        q=q,
     )

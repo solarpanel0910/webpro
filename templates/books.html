@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>本の一覧</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <h1>本の一覧</h1>
@@ -44,29 +45,35 @@
 
   <p>{{ books|length }}</p>
   
-  <table border="1">
-    <tr>
-      <th>ID</th>
-      <th>タイトル</th>
-      <th>著者</th>
-      <th>ジャンル</th>
-      <th>読書状況</th>
-    </tr>
+  <div class="bookshelf">
+  {% for book in books %}
+  <div class="book">
+    <a href="{{ url_for('book_detail', book_id=book.id) }}">
 
-    {% for book in books %}
-    <tr>
-      <td>{{ book.id }}</td>
-      <td>
-        <a href="{{ url_for('book_detail', book_id=book.id) }}">
-          {{ book.title }}
-        </a>
-      </td>
-      <td>{{ book.author or "" }}</td>
-      <td>{{ book.genre or "" }}</td>
-      <td>{{ status_names.get(book.status, book.status) }}</td>
-    </tr>
-    {% endfor %}
-  </table>
+      {% if book.cover_image %}
+        {% if book.cover_image.startswith("https://")
+              or book.cover_image.startswith("http://") %}
+          <img src="{{ book.cover_image }}" alt="{{ book.title }}の表紙">
+
+        {% elif ":" not in book.cover_image
+                and not book.cover_image.startswith("/") %}
+          <img src="{{ url_for('static', filename=book.cover_image) }}"
+               alt="{{ book.title }}の表紙">
+
+        {% else %}
+          <div class="no-cover">表紙なし</div>
+        {% endif %}
+      {% else %}
+        <div class="no-cover">表紙なし</div>
+      {% endif %}
+
+      <p class="book-title">{{ book.title }}</p>
+    </a>
+
+    <p class="book-author">{{ book.author or "著者未登録" }}</p>
+  </div>
+  {% endfor %}
+</div>
   
 </body>
 </html>

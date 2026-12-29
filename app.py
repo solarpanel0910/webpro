@@ -45,7 +45,7 @@ def books():
         params.append(status)
 
     sql = (
-        "SELECT id, title, author, genre, status "
+        "SELECT id, title, author, genre, status, cover_image "
         "FROM books"
     )
 
@@ -101,6 +101,17 @@ def book_create():
             "book_form.html",
             book=book,
             error="タイトルを入力してください。",
+        ), 400
+        
+    if (
+        len(book["title"]) > 200
+        or len(book["author"]) > 200
+        or len(book["genre"]) > 100
+    ):
+        return render_template(
+            "book_form.html",
+            book=book,
+            error="タイトル・著者は200文字以内、ジャンルは100文字以内で入力してください。",
         ), 400
 
     if book["status"] not in ["want_to_read", "reading", "finished"]:
@@ -228,6 +239,17 @@ def book_update(book_id):
             "book_edit.html",
             book=book,
             error="タイトルを入力してください。",
+        ), 400
+    
+    if (
+        len(book["title"]) > 200
+        or len(book["author"]) > 200
+        or len(book["genre"]) > 100
+    ):
+        return render_template(
+            "book_edit.html",
+            book=book,
+            error="タイトル・著者は200文字以内、ジャンルは100文字以内で入力してください。",
         ), 400
 
     # 既存の状態が選択肢以外でも、そのまま保存できるようにする

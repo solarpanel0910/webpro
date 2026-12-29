@@ -5,7 +5,12 @@
   <title>本の詳細</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}本棚{% endblock %}
+
+{% block content %}
+
   <h1>{{ book.title }}</h1>
   {% set status_names = {
     "want_to_read": "読みたい",
@@ -45,5 +50,5 @@
   <p>{{ book.quote or "未登録" }}</p>
 
   <p><a href="{{ url_for('books') }}">一覧に戻る</a></p>
-</body>
+{% endblock %}
 </html>

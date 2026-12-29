@@ -5,7 +5,11 @@
   <title>ジャンル別集計</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}本棚{% endblock %}
+
+{% block content %}
   <h1>ジャンル別集計</h1>
 
   <table border="1">
@@ -23,5 +27,5 @@
   </table>
 
   <p><a href="{{ url_for('books') }}">一覧に戻る</a></p>
-</body>
+{% endblock %}
 </html>

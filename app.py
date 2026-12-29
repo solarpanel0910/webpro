@@ -1,5 +1,8 @@
 from flask import Flask, render_template, request, redirect, url_for
 from db import select, select_one, execute
+import os
+from uuid import uuid4
+from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
 
@@ -73,7 +76,7 @@ def book_create():
         "author": request.form.get("author", "").strip(),
         "genre": request.form.get("genre", "").strip(),
         "status": request.form.get("status", "").strip(),
-        "cover_image": request.form.get("cover_image", "").strip(),
+        "cover_image": "",
         "finished_date": request.form.get("finished_date", "").strip(),
         "review": request.form.get("review", "").strip(),
         "quote": request.form.get("quote", "").strip(),
@@ -92,24 +95,49 @@ def book_create():
             book=book,
             error="読書状況を選んでください。",
         ), 400
+    
+    cover_file = request.files.get("cover_file")
 
-    execute(
-    "INSERT INTO books "
-    "(title, author, genre, status, cover_image, finished_date, review, quote) "
-    "VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
-    (
-        book["title"],
-        book["author"],
-        book["genre"],
-        book["status"],
-        book["cover_image"],
-        book["finished_date"] or None,
-        book["review"],
-        book["quote"],
-    ),
-)
+    if cover_file and cover_file.filename:
+        filename = secure_filename(cover_file.filename)
+        extension = os.path.splitext(filename)[1].lower()
 
-    return redirect(url_for("books"))
+        if extension not in [".jpg", ".jpeg", ".png", ".gif"]:
+            return render_template(
+                "book_form.html",
+                book=book,
+                error="表紙画像は JPG、PNG、GIF を選んでください。",
+            ), 400
+
+        # 元の名前に関係なく、一意のファイル名を付ける
+        saved_name = uuid4().hex + extension
+
+        # static/covers がなければ作る
+        covers_dir = os.path.join(app.root_path, "static", "covers")
+        os.makedirs(covers_dir, exist_ok=True)
+
+        cover_file.save(os.path.join(covers_dir, saved_name))
+
+        # データベースにはstaticからの相対パスを保存する
+        book["cover_image"] = "covers/" + saved_name
+
+        execute(
+        "INSERT INTO books "
+        "(title, author, genre, status, cover_image, finished_date, review, quote) "
+        "VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+        (
+            book["title"],
+            book["author"],
+            book["genre"],
+            book["status"],
+            book["cover_image"],
+            book["finished_date"] or None,
+            book["review"],
+            book["quote"],
+        ),
+    )
+
+        return redirect(url_for("books"))
 
 @app.route("/books/<int:book_id>")
 def book_detail(book_id):

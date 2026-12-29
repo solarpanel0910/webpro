@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>ジャンル別集計</title>
+</head>
+<body>
+  <h1>ジャンル別集計</h1>
+
+  <table border="1">
+    <tr>
+      <th>ジャンル</th>
+      <th>冊数</th>
+    </tr>
+
+    {% for row in rows %}
+    <tr>
+      <td>{{ row.genre or "未登録" }}</td>
+      <td>{{ row.book_count }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <p><a href="{{ url_for('books') }}">一覧に戻る</a></p>
+</body>
+</html>

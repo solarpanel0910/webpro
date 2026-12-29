@@ -155,3 +155,17 @@ def book_detail(book_id):
         "book_detail.html",
         book=book,
     )
+
+@app.route("/books/summary")
+def book_summary():
+    rows = select(
+        "SELECT genre, COUNT(*) AS book_count "
+        "FROM books "
+        "GROUP BY genre "
+        "ORDER BY genre"
+    )
+    
+    return render_template(
+        "summary.html",
+        rows=rows,
+    )

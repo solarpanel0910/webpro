@@ -17,8 +17,28 @@
   <p><a href="{{ url_for('book_new') }}">本を新規登録</a></p>
   <p><a href="{{ url_for('book_summary') }}">ジャンル別集計</a></p>
 
+  
   <form action="{{ url_for('books') }}" method="get">
     <input type="text" name="q" value="{{ q }}" placeholder="タイトルまたは著者名" >
+    <label for="status">読書状況</label>
+    <select id="status" name="status">
+      <option value="" {% if status == "" %}selected{% endif %}>
+        すべて
+      </option>
+      <option value="want_to_read"
+        {% if status == "want_to_read" %}selected{% endif %}>
+        読みたい
+      </option>
+      <option value="reading"
+        {% if status == "reading" %}selected{% endif %}>
+        読書中
+      </option>
+      <option value="finished"
+        {% if status == "finished" %}selected{% endif %}>
+        読了
+      </option>
+  </select>
+
     <button type="submit">検索</button>
   </form>
 

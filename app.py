@@ -27,29 +27,43 @@ def home():
 @app.route("/books")
 def books():
     q = request.args.get("q", "").strip()
+    status = request.args.get("status", "").strip()
 
-    if q == "":
-        rows = select(
-            "SELECT id, title, author, genre, status "
-            "FROM books ORDER BY id"
-        )
-    else:
+    conditions = []
+    params = []
+
+    # タイトルまたは著者名で検索する
+    if q != "":
+        conditions.append("(title LIKE %s OR author LIKE %s)")
         keyword = "%" + q + "%"
+        params.append(keyword)
+        params.append(keyword)
 
-        rows = select(
-            "SELECT id, title, author, genre, status "
-            "FROM books "
-            "WHERE title LIKE %s OR author LIKE %s "
-            "ORDER BY id",
-            (keyword, keyword),
-        )
+    # 読書状況で絞り込む
+    if status != "":
+        conditions.append("status = %s")
+        params.append(status)
+
+    sql = (
+        "SELECT id, title, author, genre, status "
+        "FROM books"
+    )
+
+    # 検索条件があればWHEREを追加する
+    if conditions:
+        sql += " WHERE " + " AND ".join(conditions)
+
+    sql += " ORDER BY id"
+
+    rows = select(sql, tuple(params))
 
     return render_template(
         "books.html",
         books=rows,
         q=q,
+        status=status,
     )
-
+    
 @app.route("/books/new")
 def book_new():
     book = {

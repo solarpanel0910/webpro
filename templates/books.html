@@ -7,6 +7,13 @@
 </head>
 <body>
   <h1>本の一覧</h1>
+
+  {% set status_names = {
+    "want_to_read": "読みたい",
+    "reading": "読書中",
+    "finished": "読了"
+  } %}
+
   <p><a href="{{ url_for('book_new') }}">本を新規登録</a></p>
   <p><a href="{{ url_for('book_summary') }}">ジャンル別集計</a></p>
 
@@ -36,7 +43,7 @@
       </td>
       <td>{{ book.author or "" }}</td>
       <td>{{ book.genre or "" }}</td>
-      <td>{{ book.status }}</td>
+      <td>{{ status_names.get(book.status, book.status) }}</td>
     </tr>
     {% endfor %}
   </table>

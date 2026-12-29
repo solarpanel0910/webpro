@@ -169,3 +169,107 @@ def book_summary():
         "summary.html",
         rows=rows,
     )
+
+@app.route("/books/<int:book_id>/edit")
+def book_edit(book_id):
+    book = select_one(
+        "SELECT id, title, author, genre, status, finished_date, review, quote "
+        "FROM books WHERE id = %s",
+        (book_id,),
+    )
+
+    if book is None:
+        return "指定された本はありません。", 404
+
+    return render_template(
+        "book_edit.html",
+        book=book,
+    )
+
+@app.route("/books/<int:book_id>/update", methods=["POST"])
+def book_update(book_id):
+    # 更新する本が存在するか確認する
+    old_book = select_one(
+        "SELECT id, status, cover_image FROM books WHERE id = %s",
+        (book_id,),
+    )
+
+    if old_book is None:
+        return "指定された本はありません。", 404
+
+    # 編集画面から入力内容を受け取る
+    book = {
+        "id": book_id,
+        "title": request.form.get("title", "").strip(),
+        "author": request.form.get("author", "").strip(),
+        "genre": request.form.get("genre", "").strip(),
+        "status": request.form.get("status", "").strip(),
+        "finished_date": request.form.get("finished_date", "").strip(),
+        "review": request.form.get("review", "").strip(),
+        "quote": request.form.get("quote", "").strip(),
+    }
+
+    if book["title"] == "":
+        return render_template(
+            "book_edit.html",
+            book=book,
+            error="タイトルを入力してください。",
+        ), 400
+
+    # 既存の状態が選択肢以外でも、そのまま保存できるようにする
+    allowed_statuses = [
+        "want_to_read",
+        "reading",
+        "finished",
+        old_book["status"],
+    ]
+
+    if book["status"] not in allowed_statuses:
+        return render_template(
+            "book_edit.html",
+            book=book,
+            error="読書状況を選んでください。",
+        ), 400
+    
+    # 新しい画像を選ばなければ、今の保存先を使う
+    cover_image = old_book["cover_image"]
+    cover_file = request.files.get("cover_file")
+
+    if cover_file and cover_file.filename:
+        filename = secure_filename(cover_file.filename)
+        extension = os.path.splitext(filename)[1].lower()
+
+        if extension not in [".jpg", ".jpeg", ".png", ".gif"]:
+            return render_template(
+                "book_edit.html",
+                book=book,
+                error="表紙画像は JPG、PNG、GIF を選んでください。",
+            ), 400
+
+        saved_name = uuid4().hex + extension
+        covers_dir = os.path.join(app.root_path, "static", "covers")
+        os.makedirs(covers_dir, exist_ok=True)
+
+        cover_file.save(os.path.join(covers_dir, saved_name))
+        cover_image = "covers/" + saved_name
+
+    execute(
+        "UPDATE books SET "
+        "title = %s, author = %s, genre = %s, status = %s, "
+        "finished_date = %s, review = %s, quote = %s, cover_image = %s "
+        "WHERE id = %s",
+        (
+            book["title"],
+            book["author"],
+            book["genre"],
+            book["status"],
+            book["finished_date"] or None,
+            book["review"],
+            book["quote"],
+            cover_image,
+            book_id,
+            
+        ),
+    )
+
+    return redirect(url_for("book_detail", book_id=book_id))

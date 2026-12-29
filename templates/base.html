@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}本管理アプリ{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+  <nav class="main-nav">
+    <a href="{{ url_for('books') }}">本棚</a>
+    <a href="{{ url_for('book_new') }}">本を登録</a>
+    <a href="{{ url_for('book_summary') }}">ジャンル別集計</a>
+  </nav>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

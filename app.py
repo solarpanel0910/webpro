@@ -146,7 +146,7 @@ def book_create():
         # データベースにはstaticからの相対パスを保存する
         book["cover_image"] = "covers/" + saved_name
 
-        execute(
+    execute(
         "INSERT INTO books "
         "(title, author, genre, status, cover_image, finished_date, review, quote) "
         "VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
@@ -162,7 +162,7 @@ def book_create():
         ),
     )
 
-        return redirect(url_for("books"))
+    return redirect(url_for("books"))
 
 @app.route("/books/<int:book_id>")
 def book_detail(book_id):

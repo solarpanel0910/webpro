@@ -57,3 +57,86 @@ body {
 .book-status {
   font-size: 0.9em;
 }
+
+/* 本の新規登録画面 */
+.book-request h1 {
+  margin-bottom: 6px;
+}
+
+.request-intro {
+  margin-top: 0;
+  color: #705b49;
+}
+
+.request-form {
+  max-width: 650px;
+  margin-top: 24px;
+  padding: 30px;
+  background: #fffdf5;
+  border: 1px solid #c9b697;
+  box-shadow: 4px 4px 0 #d8c8ae;
+}
+
+.request-form p {
+  margin: 0 0 22px;
+}
+
+.request-form label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: bold;
+}
+
+.request-form input[type="text"],
+.request-form input[type="date"],
+.request-form select,
+.request-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #b8a58a;
+  border-radius: 3px;
+  background: #fff;
+  font: inherit;
+}
+
+.request-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.request-form button {
+  padding: 10px 25px;
+  border: 1px solid #624027;
+  border-radius: 3px;
+  background: #795037;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.request-form button:hover {
+  background: #624027;
+}
+
+/* 全画面共通のメニュー */
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 30px;
+  padding: 12px;
+  background: #624027;
+  border-radius: 4px;
+}
+
+.main-nav a {
+  padding: 8px 14px;
+  color: #fffaf0;
+  text-decoration: none;
+}
+
+.main-nav a:hover {
+  background: #835a3c;
+  border-radius: 3px;
+}

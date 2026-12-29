@@ -10,7 +10,22 @@
   <p>著者：{{ book.author or "未登録" }}</p>
   <p>ジャンル：{{ book.genre or "未登録" }}</p>
   <p>読書状況：{{ book.status }}</p>
-  <p>表紙画像の場所：{{ book.cover_image or "未登録" }}</p>
+  {% if book.cover_image %}
+    {% if book.cover_image.startswith("https://")
+          or book.cover_image.startswith("http://") %}
+      <img src="{{ book.cover_image }}" alt="本の表紙" width="150">
+
+    {% elif ":" not in book.cover_image
+            and not book.cover_image.startswith("/") %}
+      <img src="{{ url_for('static', filename=book.cover_image) }}"
+          alt="本の表紙" width="150">
+
+    {% else %}
+      <p>表紙画像の場所を確認してください。</p>
+    {% endif %}
+  {% else %}
+    <p>表紙画像：未登録</p>
+  {% endif %}
   <p>読了日：{{ book.finished_date or "未登録" }}</p>
   <p>登録日：{{ book.created_at }}</p>
 

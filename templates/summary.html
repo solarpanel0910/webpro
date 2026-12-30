@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <title>ジャンル別集計</title>
+  <title>集計</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 {% extends "base.html" %}
@@ -10,7 +10,34 @@
 {% block title %}本棚{% endblock %}
 
 {% block content %}
-  <h1>ジャンル別集計</h1>
+  <h1>集計</h1>
+
+  <div class="summary-cards">
+  <a class="summary-card" href="{{ url_for('books') }}">
+    <p>本棚の本</p>
+    <strong>{{ total }}</strong> 冊
+  </a>
+
+  <a class="summary-card"
+     href="{{ url_for('books', status='want_to_read') }}">
+    <p>読みたい</p>
+    <strong>{{ counts["want_to_read"] }}</strong> 冊
+  </a>
+
+  <a class="summary-card"
+     href="{{ url_for('books', status='reading') }}">
+    <p>読書中</p>
+    <strong>{{ counts["reading"] }}</strong> 冊
+  </a>
+
+  <a class="summary-card"
+     href="{{ url_for('books', status='finished') }}">
+    <p>読了</p>
+    <strong>{{ counts["finished"] }}</strong> 冊
+  </a>
+</div>
+
+<h2>ジャンル別の冊数</h2>
 
   <table border="1">
     <tr>

@@ -183,16 +183,41 @@ def book_detail(book_id):
 
 @app.route("/books/summary")
 def book_summary():
+    # ジャンル別の冊数
     rows = select(
         "SELECT genre, COUNT(*) AS book_count "
         "FROM books "
         "GROUP BY genre "
         "ORDER BY genre"
     )
-    
+
+    # 読書状況別の冊数
+    status_rows = select(
+        "SELECT status, COUNT(*) AS book_count "
+        "FROM books "
+        "GROUP BY status"
+    )
+
+    # 本がない状態でも0を表示できるようにする
+    counts = {
+        "want_to_read": 0,
+        "reading": 0,
+        "finished": 0,
+    }
+
+    total = 0
+
+    for row in status_rows:
+        total += row["book_count"]
+
+        if row["status"] in counts:
+            counts[row["status"]] = row["book_count"]
+
     return render_template(
         "summary.html",
         rows=rows,
+        counts=counts,
+        total=total,
     )
 
 @app.route("/books/<int:book_id>/edit")

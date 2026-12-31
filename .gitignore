@@ -3,4 +3,5 @@ __pychache__/
 *.pyc
 db_config.py
 static/stock_by_category.png
-covers
+static/covers/
+.github/modernize/

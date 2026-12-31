@@ -334,3 +334,21 @@ def book_update(book_id):
     )
 
     return redirect(url_for("book_detail", book_id=book_id))
+
+@app.route("/books/<int:book_id>/delete", methods=["POST"])
+def book_delete(book_id):
+    book = select_one(
+        "SELECT * FROM books WHERE id = %s",
+        (book_id,)
+    )
+
+    if book is None:
+        return "指定された本はありません。", 404
+
+    execute(
+        "DELETE FROM books WHERE id = %s",
+        (book_id,)
+    )
+
+    return redirect(url_for("books"))
+

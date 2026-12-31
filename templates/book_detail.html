@@ -1,54 +1,139 @@
-<!doctype html>
-<html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <title>本の詳細</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
 {% extends "base.html" %}
 
 {% block title %}本棚{% endblock %}
 
 {% block content %}
 
-  <h1>{{ book.title }}</h1>
-  {% set status_names = {
-    "want_to_read": "読みたい",
-    "reading": "読書中",
-    "finished": "読了"
-  } %}
-  <p>
-    <a href="{{ url_for('book_edit', book_id=book.id) }}">この本を編集</a>
-  </p>
+{% set status_names = {
+  "want_to_read": "読みたい",
+  "reading": "読書中",
+  "finished": "読了"
+} %}
+<a href="{{ url_for('books') }}">
+  ←本棚に戻る
+</a>
 
-  <p>著者：{{ book.author or "未登録" }}</p>
-  <p>ジャンル：{{ book.genre or "未登録" }}</p>
-  <p>読書状況：{{ status_names.get(book.status, book.status) }}</p>
-  {% if book.cover_image %}
-    {% if book.cover_image.startswith("https://")
-          or book.cover_image.startswith("http://") %}
-      <img src="{{ book.cover_image }}" alt="本の表紙" width="150">
+<div class="book-detail">
 
-    {% elif ":" not in book.cover_image
-            and not book.cover_image.startswith("/") %}
-      <img src="{{ url_for('static', filename=book.cover_image) }}"
-          alt="本の表紙" width="150">
+    <!-- 左側：表紙画像と操作ボタン -->
+    <div class="detail-left">
 
-    {% else %}
-      <p>表紙画像の場所を確認してください。</p>
-    {% endif %}
-  {% else %}
-    <p>表紙画像：未登録</p>
-  {% endif %}
-  <p>読了日：{{ book.finished_date or "未登録" }}</p>
-  <p>登録日：{{ book.created_at }}</p>
+        <div class="detail-cover">
 
-  <h2>感想</h2>
-  <p>{{ book.review or "未登録" }}</p>
+            {% if book.cover_image %}
 
-  <h2>心に残った表現</h2>
-  <p>{{ book.quote or "未登録" }}</p>
+                {% if book.cover_image.startswith("https://")
+                      or book.cover_image.startswith("http://") %}
 
-  <p><a href="{{ url_for('books') }}">一覧に戻る</a></p>
+                    <img src="{{ book.cover_image }}"
+                         alt="{{ book.title }}の表紙">
+
+                {% elif ":" not in book.cover_image
+                        and not book.cover_image.startswith("/") %}
+
+                    <img src="{{ url_for('static',
+                         filename=book.cover_image) }}"
+                         alt="{{ book.title }}の表紙">
+
+                {% else %}
+
+                    <div class="detail-no-cover">
+                        表紙画像の場所を確認してください
+                    </div>
+
+                {% endif %}
+
+            {% else %}
+
+                <div class="detail-no-cover">
+                    NO IMAGE
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- 編集・削除ボタン -->
+        <div class="detail-buttons">
+
+            <a href="{{ url_for('book_edit', book_id=book.id) }}"
+               class="edit-button">
+                編集
+            </a>
+
+            <form action="{{ url_for('book_delete', book_id=book.id) }}"
+                  method="POST"
+                  onsubmit="return confirm('本当にこの本を削除しますか？\nこの操作は取り消せません。');">
+
+                <button type="submit" class="delete-button">
+                    削除
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- 右側：本の詳細情報 -->
+    <div class="detail-right" tabindex="0"
+         role="region" aria-label="本の詳細情報">
+
+        <!-- タイトルと読書状況 -->
+        <div class="detail-header">
+
+            <h1>{{ book.title }}</h1>
+
+            <span class="status-badge {{ book.status }}">
+                {{ status_names.get(book.status, book.status) }}
+            </span>
+
+        </div>
+
+        <p class="detail-author">
+            {{ book.author or "著者未登録" }}
+        </p>
+
+        <!-- 本の基本情報 -->
+        <div class="detail-info">
+
+            <p>
+                <span>ジャンル</span>
+                {{ book.genre or "未登録" }}
+            </p>
+
+            <p>
+                <span>読了日</span>
+                {{ book.finished_date or "未登録" }}
+            </p>
+
+            <p>
+                <span>登録日</span>
+                {{ book.created_at }}
+            </p>
+
+        </div>
+
+        <!-- 感想 -->
+        <div class="detail-section">
+
+            <h2>感想</h2>
+
+            <p class="detail-review">{{ book.review or "未登録" }}</p>
+
+        </div>
+
+        <!-- 心に残った表現 -->
+        <div class="detail-section">
+
+            <h2>心に残った表現</h2>
+
+            <blockquote class="detail-quote">{{ book.quote or "未登録" }}</blockquote>
+
+        </div>
+
+    </div>
+
+</div>
+
 {% endblock %}
-</html>

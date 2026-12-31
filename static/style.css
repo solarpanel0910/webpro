@@ -176,3 +176,309 @@ body {
 .summary-card:hover {
   background: #f3e6ce;
 }
+
+/* =========================
+   本の詳細画面
+========================= */
+
+/* 本棚に戻るリンク */
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #624027;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* 詳細画面全体 */
+.book-detail {
+    display: flex;
+    height: 600px;
+    background: #fffdf5;
+    border: 1px solid #c9b697;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(80, 50, 20, 0.12);
+    overflow: hidden;
+}
+
+/* 左側 */
+.detail-left {
+    width: 35%;
+    padding: 30px;
+    box-sizing: border-box;
+    background: #f8f0e2;
+    border-right: 1px solid #d8c8ae;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 右側 */
+.detail-right {
+    width: 65%;
+    min-width: 0;
+    padding: 35px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+
+/* 表紙画像の表示領域 */
+.detail-cover {
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 2 / 3;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 表紙画像 */
+.detail-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(5px 8px 8px rgba(0, 0, 0, 0.25));
+}
+
+/* 表紙未登録の場合 */
+.detail-no-cover {
+    width: 100%;
+    height: 100%;
+    background: #e4d9c5;
+    border: 1px solid #c9b697;
+    border-radius: 4px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #8b765e;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* 操作ボタンの配置 */
+.detail-buttons {
+    display: flex;
+    gap: 14px;
+    width: 100%;
+    max-width: 260px;
+    margin-top: 28px;
+}
+
+.detail-buttons form {
+    flex: 1;
+    margin: 0;
+}
+
+/* ボタン共通 */
+.edit-button,
+.delete-button {
+    display: block;
+    box-sizing: border-box;
+    padding: 12px 0;
+    border-radius: 6px;
+    text-align: center;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* 編集ボタン */
+.edit-button {
+    flex: 1;
+    background: #487a50;
+    color: white;
+    border: 1px solid #487a50;
+}
+
+.edit-button:hover {
+    background: #365d3d;
+    border-color: #365d3d;
+}
+
+/* 削除ボタン */
+.delete-button {
+    width: 100%;
+    background: white;
+    color: #b33b3b;
+    border: 1px solid #b33b3b;
+}
+
+.delete-button:hover {
+    background: #b33b3b;
+    color: white;
+}
+
+/* タイトルと読書状況 */
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.detail-header h1 {
+    min-width: 0;
+    margin: 0;
+    font-size: 32px;
+    line-height: 1.4;
+    color: #39271d;
+}
+
+/* 著者 */
+.detail-author {
+    margin: 10px 0 25px;
+    font-size: 19px;
+    color: #705b49;
+}
+
+/* 読書状況のバッジ */
+.status-badge {
+    display: inline-block;
+    flex-shrink: 0;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+    margin-top: 5px;
+    background: #e4d9c5;
+}
+
+/* 読みたい */
+.status-badge.want_to_read {
+    background: #dcebf8;
+    color: #285b87;
+}
+
+/* 読書中 */
+.status-badge.reading {
+    background: #ffe8c2;
+    color: #895000;
+}
+
+/* 読了 */
+.status-badge.finished {
+    background: #dceedd;
+    color: #346440;
+}
+
+/* 基本情報 */
+.detail-info {
+    padding: 15px 0;
+    border-top: 1px solid #d8c8ae;
+    border-bottom: 1px solid #d8c8ae;
+}
+
+.detail-info p {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    margin: 14px 0;
+    line-height: 1.6;
+}
+
+.detail-info span {
+    font-weight: bold;
+    color: #705b49;
+}
+
+/* 感想・心に残った表現 */
+.detail-section {
+    margin-top: 30px;
+}
+
+.detail-section h2 {
+    margin: 0 0 15px;
+    padding-left: 12px;
+    border-left: 5px solid #835a3c;
+    font-size: 20px;
+    color: #624027;
+}
+
+/* 感想 */
+.detail-review {
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* 心に残った表現 */
+.detail-quote {
+    margin: 0;
+    padding: 20px;
+    background: #f5ecdc;
+    border-left: 4px solid #b5946b;
+    border-radius: 4px;
+    font-family: serif;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* スクロールバー */
+.detail-right::-webkit-scrollbar {
+    width: 8px;
+}
+
+.detail-right::-webkit-scrollbar-track {
+    background: #f4ead8;
+}
+
+.detail-right::-webkit-scrollbar-thumb {
+    background: #c9b697;
+    border-radius: 10px;
+}
+
+.detail-right::-webkit-scrollbar-thumb:hover {
+    background: #a88c69;
+}
+
+/* 画面幅が750px以下の場合 */
+@media (max-width: 750px) {
+
+    .book-detail {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .detail-left {
+        width: 100%;
+        padding: 25px;
+        border-right: none;
+        border-bottom: 1px solid #d8c8ae;
+    }
+
+    .detail-right {
+        width: 100%;
+        padding: 25px;
+        overflow-y: visible;
+    }
+
+    .detail-cover {
+        max-width: 200px;
+    }
+
+    .detail-header h1 {
+        font-size: 25px;
+    }
+
+    .detail-info p {
+        grid-template-columns: 90px 1fr;
+    }
+
+}

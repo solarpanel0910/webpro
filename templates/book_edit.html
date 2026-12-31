@@ -1,87 +1,164 @@
 {% extends "base.html" %}
 
-{% block title %}本棚{% endblock %}
+{% block title %}本の編集{% endblock %}
 
 {% block content %}
 
-  <h1>本の編集</h1>
+<a href="{{ url_for('book_detail', book_id=book.id) }}"
+   class="back-link">
+    ← 詳細に戻る
+</a>
 
-  {% if error %}
-    <p>{{ error }}</p>
-  {% endif %}
+<div class="book-request">
 
-  <form action="{{ url_for('book_update', book_id=book.id) }}"
-      method="post"
-      enctype="multipart/form-data">
-    <p>
-      <label for="title">タイトル</label>
-      <input type="text" id="title" name="title"
-             value="{{ book.title }}">
+    <h1>本の編集</h1>
+
+    <p class="request-intro">
+        登録されている本の情報を変更できます。
     </p>
 
-    <p>
-      <label for="author">著者</label>
-      <input type="text" id="author" name="author"
-             value="{{ book.author or '' }}">
-    </p>
+    <form class="request-form edit-form"
+          action="{{ url_for('book_update', book_id=book.id) }}"
+          method="POST"
+          enctype="multipart/form-data">
 
-    <p>
-      <label for="genre">ジャンル</label>
-      <input type="text" id="genre" name="genre"
-             value="{{ book.genre or '' }}">
-    </p>
-
-    <p>
-      <label for="status">読書状況</label>
-      <select id="status" name="status">
-        <option value="want_to_read"
-          {% if book.status == "want_to_read" %}selected{% endif %}>
-          読みたい
-        </option>
-        <option value="reading"
-          {% if book.status == "reading" %}selected{% endif %}>
-          読書中
-        </option>
-        <option value="finished"
-          {% if book.status == "finished" %}selected{% endif %}>
-          読了
-        </option>
-        {% if book.status not in ["want_to_read", "reading", "finished"] %}
-        <option value="{{ book.status }}" selected>
-          現在の値：{{ book.status }}
-        </option>
+        <!-- エラーメッセージ -->
+        {% if error %}
+            <p class="edit-error" role="alert">
+                {{ error }}
+            </p>
         {% endif %}
-      </select>
-    </p>
 
-    <p>
-      <label for="cover_file">表紙画像を変更</label>
-      <input type="file" id="cover_file" name="cover_file"
-            accept=".jpg,.jpeg,.png,.gif">
-    </p>
+        <!-- タイトル -->
+        <p>
+            <label for="title">
+                タイトル
+                <span class="required-mark">必須</span>
+            </label>
 
-<p>変更しない場合は、画像を選ばずに保存してください。</p>
+            <input type="text"
+                   id="title"
+                   name="title"
+                   value="{{ book.title }}">
+        </p>
 
-    <p>
-      <label for="finished_date">読了日</label>
-      <input type="date" id="finished_date" name="finished_date"
-             value="{{ book.finished_date or '' }}">
-    </p>
+        <!-- 著者 -->
+        <p>
+            <label for="author">著者</label>
 
-    <p>
-      <label for="review">感想</label><br>
-      <textarea id="review" name="review">{{ book.review or "" }}</textarea>
-    </p>
+            <input type="text"
+                   id="author"
+                   name="author"
+                   value="{{ book.author or '' }}">
+        </p>
 
-    <p>
-      <label for="quote">心に残った表現</label><br>
-      <textarea id="quote" name="quote">{{ book.quote or "" }}</textarea>
-    </p>
+        <!-- ジャンル -->
+        <p>
+            <label for="genre">ジャンル</label>
 
-    <button type="submit">変更を保存</button>
-  </form>
+            <input type="text"
+                   id="genre"
+                   name="genre"
+                   value="{{ book.genre or '' }}">
+        </p>
 
-  <p>
-    <a href="{{ url_for('book_detail', book_id=book.id) }}">詳細に戻る</a>
-  </p>
+        <!-- 読書状況 -->
+        <p>
+            <label for="status">読書状況</label>
+
+            <select id="status" name="status">
+
+                <option value="want_to_read"
+                    {% if book.status == "want_to_read" %}
+                        selected
+                    {% endif %}>
+                    読みたい
+                </option>
+
+                <option value="reading"
+                    {% if book.status == "reading" %}
+                        selected
+                    {% endif %}>
+                    読書中
+                </option>
+
+                <option value="finished"
+                    {% if book.status == "finished" %}
+                        selected
+                    {% endif %}>
+                    読了
+                </option>
+
+                {% if book.status not in
+                    ["want_to_read", "reading", "finished"] %}
+
+                    <option value="{{ book.status }}" selected>
+                        現在の値：{{ book.status }}
+                    </option>
+
+                {% endif %}
+
+            </select>
+        </p>
+
+        <!-- 表紙画像 -->
+        <p>
+            <label for="cover_file">表紙画像の変更</label>
+
+            <input type="file"
+                   id="cover_file"
+                   name="cover_file"
+                   accept=".jpg,.jpeg,.png,.gif">
+
+            <span class="edit-note">
+                ※変更しない場合は、画像を選択せずに保存してください。
+            </span>
+        </p>
+
+        <!-- 読了日 -->
+        <p>
+            <label for="finished_date">読了日</label>
+
+            <input type="date"
+                   id="finished_date"
+                   name="finished_date"
+                   value="{{ book.finished_date or '' }}">
+        </p>
+
+        <!-- 感想 -->
+        <p>
+            <label for="review">感想</label>
+
+            <textarea id="review"
+                      name="review"
+                      placeholder="本を読んだ感想を入力してください">{{ book.review or "" }}</textarea>
+        </p>
+
+        <!-- 心に残った表現 -->
+        <p>
+            <label for="quote">心に残った表現</label>
+
+            <textarea id="quote"
+                      name="quote"
+                      placeholder="印象に残った言葉を入力してください">{{ book.quote or "" }}</textarea>
+        </p>
+
+        <!-- 操作ボタン -->
+        <div class="edit-actions">
+
+            <button type="submit" class="save-button">
+                変更を保存
+            </button>
+
+            <a href="{{ url_for('book_detail', book_id=book.id) }}"
+               class="cancel-button">
+                キャンセル
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
 {% endblock %}

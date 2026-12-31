@@ -448,6 +448,129 @@ body {
     background: #a88c69;
 }
 
+/* =========================
+   本の編集画面
+========================= */
+
+/* 編集フォーム */
+.edit-form {
+    border-radius: 8px;
+}
+
+/* 必須項目の表示 */
+.required-mark {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 7px;
+    background: #f8dede;
+    color: #a33b3b;
+    border-radius: 4px;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+/* エラーメッセージ */
+.edit-error {
+    padding: 14px;
+    background: #fff0f0;
+    border: 1px solid #d69b9b;
+    border-radius: 5px;
+    color: #b33b3b;
+    font-weight: bold;
+}
+
+/* 表紙画像の注意書き */
+.edit-note {
+    display: block;
+    margin-top: 10px;
+    color: #705b49;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ファイル選択欄 */
+.edit-form input[type="file"] {
+    max-width: 100%;
+    font-family: inherit;
+    color: #624027;
+}
+
+/* ファイル選択ボタン */
+.edit-form input[type="file"]::file-selector-button {
+    padding: 8px 14px;
+    margin-right: 10px;
+    background: #f4ead8;
+    border: 1px solid #b8a58a;
+    border-radius: 4px;
+    color: #624027;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* 入力欄を選択したとき */
+.edit-form input:focus,
+.edit-form select:focus,
+.edit-form textarea:focus {
+    outline: 2px solid #835a3c;
+    outline-offset: 2px;
+}
+
+/* 感想欄 */
+.edit-form #review {
+    min-height: 150px;
+    line-height: 1.7;
+}
+
+/* 心に残った表現 */
+.edit-form #quote {
+    min-height: 100px;
+    line-height: 1.7;
+}
+
+/* 操作ボタンの配置 */
+.edit-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid #d8c8ae;
+}
+
+/* 保存ボタン */
+.edit-form .save-button {
+    padding: 12px 30px;
+    background: #487a50;
+    color: white;
+    border: 1px solid #487a50;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.edit-form .save-button:hover {
+    background: #365d3d;
+    border-color: #365d3d;
+}
+
+/* キャンセルボタン */
+.cancel-button {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #fffdf5;
+    color: #624027;
+    border: 1px solid #b8a58a;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.cancel-button:hover {
+    background: #f4ead8;
+}
+
 /* 画面幅が750px以下の場合 */
 @media (max-width: 750px) {
 

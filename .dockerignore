@@ -1,0 +1,13 @@
+**
+!app.py
+!db.py
+!requirements.txt
+!docker/
+!docker/settings.py
+!templates/
+!templates/**
+!static/
+!static/**
+static/covers/
+**/__pycache__/
+**/*.pyc

@@ -135,6 +135,7 @@ def book_create():
             ), 400
 
         # 元の名前に関係なく、一意のファイル名を付ける
+        # .hex()を付けないと結合ができない
         saved_name = uuid4().hex + extension
 
         # static/covers がなければ作る
